@@ -2,152 +2,24 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Органайзер</title>
-
-<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js">
-</script>
-
-<style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f7f7f5;
-  color: #333;
-  text-align: center;
-}
-
-header {
-  padding: 30px 15px 15px;
-}
-
-h1 {
-  font-size: 30px;
-  font-weight: 500;
-  letter-spacing: 3px;
-}
-
-h2 {
-  font-size: 21px;
-  font-weight: 500;
-}
-
-.container {
-  max-width: 900px;
-  margin: auto;
-  padding: 20px;
-}
-
-.photo {
-  width: 100%;
-  max-width: 650px;
-  border-radius: 8px;
-  display: block;
-  margin: 20px auto 35px;
-}
-
-model-viewer {
-  width: 100%;
-  height: 450px;
-  background: #808080;
-  border-radius: 8px;
-}
-
-  
-button {
-  margin: 20px 0 35px;
-  padding: 13px 25px;
-  border: none;
-  border-radius: 5px;
-  background: #333;
-  color: white;
-  font-size: 15px;
-  cursor: pointer;
-}
-
-button:active {
-  opacity: 0.7;
-}
-
-footer {
-  padding: 20px;
-  color: #888;
-  font-size: 13px;
-}
-
-@media (max-width: 600px) {
-  h1 {
-    font-size: 24px;
-  }
-
-  model-viewer {
-    height: 350px;
-  }
-}
-</style>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 </head>
-
-<body>
-
-<header>
-  <h1>ОРГАНАЙЗЕР</h1>
-  <p>3D-модель органайзера</p>
-</header>
-
-<main class="container">
-
-  <h2>Исходный вид</h2>
-
-  <img
-    src="organizer-photo.jpeg"
-    alt="Фотография органайзера"
-    class="photo"
-  >
-
-  <h2>3D-модель</h2>
-
-  <model-viewer
-    id="organizer"
-    src="organizer.glb"
-    alt="3D-модель органайзера"
-    camera-controls
-    touch-action="pan-y"
-    auto-rotate-delay="0"
-    shadow-intensity="1"
-    exposure="1"
-    environment-image="neutral"
-  >
-  </model-viewer>
-
-  <button id="rotateButton" onclick="toggleRotation()">
-    Включить вращение
-  </button>
-
-</main>
-
-<footer>
-  3D Organizer
-</footer>
-
+<body style="font-family:Arial;text-align:center;background:#f7f7f5">
+<h1>Органайзер</h1>
+<h3>Исходная фотография</h3>
+<img src="organizer-photo.jpeg" width="90%" style="max-width:600px">
+<h3>3D-модель</h3>
+<model-viewer id="model" src="organizer.glb" camera-controls style="width:100%;height:400px"></model-viewer>
+<button onclick="toggle()" id="btn">Включить вращение</button>
 <script>
-const model = document.getElementById("organizer");
-const button = document.getElementById("rotateButton");
-
-function toggleRotation() {
-  if (model.hasAttribute("auto-rotate")) {
-    model.removeAttribute("auto-rotate");
-    button.textContent = "Включить вращение";
-  } else {
-    model.setAttribute("auto-rotate", "");
-    button.textContent = "Выключить вращение";
-  }
+function toggle(){
+let m=document.getElementById('model');
+let b=document.getElementById('btn');
+m.toggleAttribute('auto-rotate');
+b.textContent=m.hasAttribute('auto-rotate')?'Выключить вращение':'Включить вращение';
 }
 </script>
-
 </body>
 </html>
